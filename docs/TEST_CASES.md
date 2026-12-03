@@ -22,4 +22,4 @@ Run in each service folder: `mvn test`  (14 automated API tests in total)
 Form validation (frontend, checked manually): empty name, invalid email and short password on
 register/login; empty title/category and negative fee on the admin form.
 
-Test results: paste your `mvn test` output or a screenshot here after running.
+Test results: All 14 tests pass (BUILD SUCCESS in auth-service, course-service and enrollment-service). Screenshots are in the screenshots folder.
