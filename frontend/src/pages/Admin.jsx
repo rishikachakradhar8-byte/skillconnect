@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
+import { tone, rupees } from "../util";
 
 const empty = { title: "", category: "", description: "", duration: "", trainer: "", fee: "" };
 
@@ -60,7 +61,7 @@ export default function Admin() {
 
   return (
     <>
-      <h1>Manage courses</h1>
+      <h1 className="page-title">Manage courses</h1>
       {message && <p className={`notice ${message.type}`}>{message.text}</p>}
 
       <form className="card" onSubmit={save} noValidate>
@@ -99,7 +100,7 @@ export default function Admin() {
         <tbody>
           {courses.map((c) => (
             <tr key={c.id}>
-              <td>{c.title}</td><td>{c.category}</td><td>{c.trainer}</td><td>₹{c.fee}</td>
+              <td><strong>{c.title}</strong></td><td><span className={`chip tone-${tone(c.category)}`}>{c.category}</span></td><td>{c.trainer}</td><td>{rupees(c.fee)}</td>
               <td className="actions">
                 <button className="ghost" onClick={() => edit(c)}>Edit</button>
                 <button className="danger" onClick={() => remove(c)}>Delete</button>

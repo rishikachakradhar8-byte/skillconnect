@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api";
+import { tone, initials, rupees } from "../util";
 
 export default function Courses() {
   const [courses, setCourses] = useState([]);
@@ -22,18 +23,39 @@ export default function Courses() {
 
   return (
     <>
-      <h1>Available courses</h1>
-      <input className="search" placeholder="Search by course name or category"
-             value={search} onChange={(e) => setSearch(e.target.value)} />
+      <section className="hero">
+        <h1>Pick a course.<br />Start learning this month.</h1>
+        <p>Short, practical courses. Search by name or category and enroll in one click.</p>
+        <input className="hero-search" placeholder="Search by course name or category"
+               aria-label="Search courses" value={search} onChange={(e) => setSearch(e.target.value)} />
+      </section>
+
+      <h2 className="section-title">
+        {search.trim() ? `Results for “${search.trim()}”` : "All courses"}
+        {!loading && !error && <span className="count">{courses.length}</span>}
+      </h2>
+
       {error && <p className="notice error">{error}</p>}
-      {!loading && !error && courses.length === 0 && <p className="hint">No courses match your search.</p>}
+      {loading && !error && <p className="hint">Loading courses…</p>}
+      {!loading && !error && courses.length === 0 && (
+        <p className="empty">No courses match your search. Try a different name or category.</p>
+      )}
+
       <div className="grid">
         {courses.map((c) => (
-          <Link to={`/courses/${c.id}`} className="card course" key={c.id}>
-            <span className="tag">{c.category}</span>
-            <h2>{c.title}</h2>
-            <p>{c.description}</p>
-            <p className="meta">{c.duration} · {c.trainer} · ₹{c.fee}</p>
+          <Link to={`/courses/${c.id}`} className={`course tone-${tone(c.category)}`} key={c.id}>
+            <div className="course-top">
+              <span className="chip">{c.category}</span>
+              <span className="mono">{initials(c.title)}</span>
+            </div>
+            <div className="course-body">
+              <h2>{c.title}</h2>
+              <p className="desc">{c.description}</p>
+              <div className="course-foot">
+                <span className="meta">{[c.duration, c.trainer].filter(Boolean).join(" with ")}</span>
+                <strong className="fee">{rupees(c.fee)}</strong>
+              </div>
+            </div>
           </Link>
         ))}
       </div>

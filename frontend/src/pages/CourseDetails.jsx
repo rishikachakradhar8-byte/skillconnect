@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../api";
+import { tone, initials, rupees } from "../util";
 
 export default function CourseDetails({ user }) {
   const { id } = useParams();
@@ -27,26 +28,36 @@ export default function CourseDetails({ user }) {
   };
 
   return (
-    <div className="card narrow">
-      <Link to="/" className="hint">Back to courses</Link>
+    <>
+      <Link to="/" className="back">Back to courses</Link>
       {message && <p className={`notice ${message.type}`}>{message.text}</p>}
       {course && (
-        <>
-          <span className="tag">{course.category}</span>
-          <h1>{course.title}</h1>
-          <p>{course.description}</p>
-          <dl>
-            <dt>Duration</dt><dd>{course.duration}</dd>
-            <dt>Trainer</dt><dd>{course.trainer}</dd>
-            <dt>Fee</dt><dd>₹{course.fee}</dd>
-          </dl>
-          {isStudent && (
-            <button onClick={enroll} disabled={enrolled}>
-              {enrolled ? "Already enrolled" : "Enroll in this course"}
-            </button>
-          )}
-        </>
+        <div className="detail">
+          <section className={`detail-hero tone-${tone(course.category)}`}>
+            <div>
+              <span className="chip">{course.category}</span>
+              <h1>{course.title}</h1>
+              <p>{course.description}</p>
+            </div>
+            <span className="mono">{initials(course.title)}</span>
+          </section>
+
+          <aside className="enroll-box">
+            <p className="price">{rupees(course.fee)}</p>
+            <dl>
+              <dt>Duration</dt><dd>{course.duration || "Not set"}</dd>
+              <dt>Trainer</dt><dd>{course.trainer || "Not set"}</dd>
+            </dl>
+            {isStudent ? (
+              <button onClick={enroll} disabled={enrolled}>
+                {enrolled ? "You are enrolled" : "Enroll in this course"}
+              </button>
+            ) : (
+              <p className="hint">Log in with a student account to enroll.</p>
+            )}
+          </aside>
+        </div>
       )}
-    </div>
+    </>
   );
 }

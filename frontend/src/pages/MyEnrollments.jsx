@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api";
+import { tone, initials, niceDate } from "../util";
 
 export default function MyEnrollments({ user }) {
   const [items, setItems] = useState([]);
@@ -12,25 +13,21 @@ export default function MyEnrollments({ user }) {
 
   return (
     <>
-      <h1>My enrollments</h1>
+      <h1 className="page-title">My enrollments</h1>
       {error && <p className="notice error">{error}</p>}
       {!error && items.length === 0 && (
-        <p className="hint">You have not enrolled in any course yet. <Link to="/">Browse courses</Link></p>
+        <p className="empty">You have not enrolled in any course yet. <Link to="/">Browse courses</Link></p>
       )}
-      {items.length > 0 && (
-        <table>
-          <thead><tr><th>Course</th><th>Enrolled on</th><th>Status</th></tr></thead>
-          <tbody>
-            {items.map((e) => (
-              <tr key={e.id}>
-                <td><Link to={`/courses/${e.courseId}`}>{e.courseTitle}</Link></td>
-                <td>{e.enrollmentDate}</td>
-                <td>{e.status}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+      {items.map((e) => (
+        <div className={`enroll tone-${tone(e.courseTitle)}`} key={e.id}>
+          <span className="badge">{initials(e.courseTitle)}</span>
+          <div className="enroll-info">
+            <Link to={`/courses/${e.courseId}`}>{e.courseTitle}</Link>
+            <span className="meta">Enrolled on {niceDate(e.enrollmentDate)}</span>
+          </div>
+          <span className="pill">{e.status === "ENROLLED" ? "Enrolled" : e.status}</span>
+        </div>
+      ))}
     </>
   );
 }

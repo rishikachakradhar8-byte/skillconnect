@@ -35,31 +35,43 @@ export default function Auth({ mode, onAuth }) {
   };
 
   return (
-    <form className="card narrow" onSubmit={submit} noValidate>
-      <h1>{isRegister ? "Create your account" : "Log in"}</h1>
-      {message && <p className={`notice ${message.type}`}>{message.text}</p>}
+    <div className="auth">
+      <section className="auth-side">
+        <h1>{isRegister ? "Your next skill is one course away." : "Welcome back."}</h1>
+        <ul>
+          <li>Browse courses by name or category</li>
+          <li>Enroll in one click</li>
+          <li>Keep all your enrollments in one place</li>
+        </ul>
+      </section>
 
-      {isRegister && (
-        <label>Name
-          <input value={form.name} onChange={set("name")} />
-          {errors.name && <span className="field-error">{errors.name}</span>}
+      <form className="auth-form" onSubmit={submit} noValidate>
+        <h2>{isRegister ? "Create your account" : "Log in"}</h2>
+        {message && <p className={`notice ${message.type}`}>{message.text}</p>}
+
+        {isRegister && (
+          <label>Name
+            <input value={form.name} onChange={set("name")} autoComplete="name" />
+            {errors.name && <span className="field-error">{errors.name}</span>}
+          </label>
+        )}
+        <label>Email
+          <input type="email" value={form.email} onChange={set("email")} autoComplete="email" />
+          {errors.email && <span className="field-error">{errors.email}</span>}
         </label>
-      )}
-      <label>Email
-        <input type="email" value={form.email} onChange={set("email")} />
-        {errors.email && <span className="field-error">{errors.email}</span>}
-      </label>
-      <label>Password
-        <input type="password" value={form.password} onChange={set("password")} />
-        {errors.password && <span className="field-error">{errors.password}</span>}
-      </label>
+        <label>Password
+          <input type="password" value={form.password} onChange={set("password")}
+                 autoComplete={isRegister ? "new-password" : "current-password"} />
+          {errors.password && <span className="field-error">{errors.password}</span>}
+        </label>
 
-      <button type="submit">{isRegister ? "Register" : "Log in"}</button>
-      <p className="hint">
-        {isRegister ? <>Already registered? <Link to="/login">Log in</Link></>
-                    : <>New here? <Link to="/register">Create an account</Link></>}
-      </p>
-      {!isRegister && <p className="hint">Admin demo login: admin@skillconnect.com / admin123</p>}
-    </form>
+        <button type="submit">{isRegister ? "Register" : "Log in"}</button>
+        <p className="hint">
+          {isRegister ? <>Already registered? <Link to="/login">Log in</Link></>
+                      : <>New here? <Link to="/register">Create an account</Link></>}
+        </p>
+        {!isRegister && <p className="hint">Admin demo login: admin@skillconnect.com / admin123</p>}
+      </form>
+    </div>
   );
 }

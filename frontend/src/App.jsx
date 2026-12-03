@@ -27,7 +27,7 @@ export default function App() {
   return (
     <>
       <header className="topbar">
-        <Link to="/" className="brand">SkillConnect</Link>
+        <Link to="/" className="brand"><span className="logo" aria-hidden="true" />SkillConnect</Link>
         <nav>
           {user && <Link to="/">Courses</Link>}
           {user?.role === "STUDENT" && <Link to="/my-enrollments">My enrollments</Link>}
