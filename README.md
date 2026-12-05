@@ -1,5 +1,8 @@
 # SkillConnect
 
+**Live demo:** https://sc-rishika-web.onrender.com
+(Free hosting: the first load after some idle time can take 1 to 3 minutes.)
+
 A small full-stack app where students browse and enroll in training courses and admins manage the courses.
 
 **Stack:** React (Vite, React Router) · Spring Boot 3 microservices · Spring Data JPA · MySQL · JWT
@@ -49,3 +52,7 @@ JDK 17+, Maven 3.9+, MySQL 8, Node.js 18+
 ```
 auth-service/  course-service/  enrollment-service/  frontend/  database/  docs/  screenshots/
 ```
+
+## Deployment
+Deployed on Render using `render.yaml` (3 Docker web services, a static frontend and a PostgreSQL database).
+On Render the three services share one PostgreSQL database. Locally each service uses its own MySQL database.
