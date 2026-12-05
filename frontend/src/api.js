@@ -1,7 +1,7 @@
 // All backend calls live here. Each microservice has its own port.
-const AUTH = "http://localhost:8081/api/auth";
-const COURSES = "http://localhost:8082/api/courses";
-const ENROLL = "http://localhost:8083/api/enrollments";
+const AUTH = (import.meta.env.VITE_AUTH_URL || "http://localhost:8081") + "/api/auth";
+const COURSES = (import.meta.env.VITE_COURSE_URL || "http://localhost:8082") + "/api/courses";
+const ENROLL = (import.meta.env.VITE_ENROLL_URL || "http://localhost:8083") + "/api/enrollments";
 
 export const getUser = () => JSON.parse(localStorage.getItem("user") || "null");
 export const saveUser = (u) => localStorage.setItem("user", JSON.stringify(u));
